@@ -1,0 +1,143 @@
+{
+  "finding_counts": {
+    "high": 1,
+    "info": 0,
+    "low": 1,
+    "medium": 7
+  },
+  "findings": [
+    {
+      "code": "transport.http",
+      "detail": "Esta captura declara HTTP. Não foi observada a conexão real nem a cadeia de redirecionamentos.",
+      "location": "url",
+      "recommendation": "Revisar o uso de HTTPS e o redirecionamento inicial conforme a finalidade desta resposta.",
+      "references": [
+        "https://www.rfc-editor.org/rfc/rfc6797.html"
+      ],
+      "severity": "medium",
+      "title": "Transporte HTTP declarado em contexto público"
+    },
+    {
+      "code": "nosniff.missing",
+      "detail": "A captura não declara a proteção adicional contra algumas interpretações indevidas de MIME.",
+      "location": "X-Content-Type-Options",
+      "recommendation": "Avaliar X-Content-Type-Options: nosniff junto do Content-Type correto.",
+      "references": [
+        "https://fetch.spec.whatwg.org/#x-content-type-options-header"
+      ],
+      "severity": "low",
+      "title": "nosniff não observado"
+    },
+    {
+      "code": "csp.missing",
+      "detail": "Não foi identificada uma CSP aplicada por header nesta resposta HTML. Report-Only permite observação e não bloqueia conteúdo.",
+      "location": "Content-Security-Policy",
+      "recommendation": "Construir uma política compatível com a aplicação; validar em Report-Only antes de aplicar.",
+      "references": [
+        "https://www.w3.org/TR/CSP3/"
+      ],
+      "severity": "medium",
+      "title": "CSP aplicada não observada"
+    },
+    {
+      "code": "framing.missing",
+      "detail": "Não há frame-ancestors aplicado nem um X-Frame-Options reconhecido para a intenção declarada. default-src e Report-Only não são substitutos.",
+      "location": "Content-Security-Policy / X-Frame-Options",
+      "recommendation": "Declarar frame-ancestors; avaliar X-Frame-Options para compatibilidade necessária.",
+      "references": [
+        "https://www.w3.org/TR/CSP3/",
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Frame-Options"
+      ],
+      "severity": "medium",
+      "title": "Restrição de enquadramento não observada"
+    },
+    {
+      "code": "referrer.unsafe_url",
+      "detail": "O último token reconhecido é unsafe-url, que permite divulgar caminho/query em mais contextos.",
+      "location": "Referrer-Policy",
+      "recommendation": "Revisar se a aplicação precisa divulgar esse nível de informação.",
+      "references": [
+        "https://www.w3.org/TR/referrer-policy/"
+      ],
+      "severity": "medium",
+      "title": "Referência detalhada pode sair da origem"
+    },
+    {
+      "code": "cookie.session_over_http",
+      "detail": "A finalidade session foi declarada e a captura usa HTTP. O header pode expor o identificador no transporte.",
+      "location": "Set-Cookie #1 (demo_session)",
+      "recommendation": "Revisar o fluxo de autenticação e fornecer cookies de sessão apenas por HTTPS.",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+      ],
+      "severity": "high",
+      "title": "Cookie de sessão em resposta HTTP pública"
+    },
+    {
+      "code": "cookie.secure_missing",
+      "detail": "Em contexto público, o cookie não declara restrição de envio a transporte seguro.",
+      "location": "Set-Cookie #1 (demo_session)",
+      "recommendation": "Avaliar Secure e HTTPS de acordo com a finalidade deste cookie.",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+      ],
+      "severity": "medium",
+      "title": "Cookie sem atributo Secure"
+    },
+    {
+      "code": "cookie.httponly_missing",
+      "detail": "A finalidade session foi declarada e HttpOnly não aparece no header.",
+      "location": "Set-Cookie #1 (demo_session)",
+      "recommendation": "Usar HttpOnly quando o código cliente não precisa ler o cookie de sessão.",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+      ],
+      "severity": "medium",
+      "title": "Cookie de sessão acessível a JavaScript"
+    },
+    {
+      "code": "cookie.samesite_none_without_secure",
+      "detail": "Esse par de atributos não atende ao requisito de Secure dos navegadores para SameSite=None.",
+      "location": "Set-Cookie #1 (demo_session)",
+      "recommendation": "Usar Secure com HTTPS ou revisar se o cookie precisa de contexto entre sites.",
+      "references": [
+        "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie"
+      ],
+      "severity": "medium",
+      "title": "SameSite=None sem Secure"
+    }
+  ],
+  "limitations": [
+    "A captura e seu contexto são declarações de quem forneceu o arquivo.",
+    "Não há acesso à rede nem verificação de TLS, DNS, navegador ou aplicação.",
+    "Uma resposta não representa todas as rotas, usuários ou momentos da aplicação.",
+    "O corpo, CSP em meta, políticas anteriores e estado do navegador não são analisados.",
+    "Os parsers cobrem um subconjunto documentado; não simulam um navegador.",
+    "Ausência de achados não prova segurança. Não há nota, auditoria ou certificação.",
+    "Valores brutos de headers e cookies e caminho/query/fragmento da URL não são exportados."
+  ],
+  "observations": [
+    {
+      "check": "hsts",
+      "detail": "HSTS recebido por HTTP é ignorado pelo navegador; sua ausência não é pontuada aqui.",
+      "state": "not_applicable"
+    }
+  ],
+  "schema_version": 1,
+  "scope": {
+    "captured_at": null,
+    "content_kind": "html",
+    "cookie_count": 1,
+    "deployment": "public",
+    "framing_intent": "deny",
+    "header_count": 5,
+    "origin": "http://example.test",
+    "request_method": "GET",
+    "status": 200
+  },
+  "tool": {
+    "name": "http-security-lab",
+    "offline": true,
+    "version": "0.1.0"
+  }
+}
