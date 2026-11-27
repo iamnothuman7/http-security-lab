@@ -1,0 +1,1 @@
+"""Testes sem dependências externas."""
