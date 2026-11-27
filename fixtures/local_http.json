@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "url": "http://localhost:8000/preview",
+  "status": 200,
+  "context": {
+    "deployment": "local",
+    "framing": "allow",
+    "cookie_roles": {"demo_theme": "preference"}
+  },
+  "headers": [
+    ["Content-Type", "text/html; charset=utf-8"],
+    ["Content-Security-Policy", "default-src 'self'"],
+    ["X-Content-Type-Options", "nosniff"],
+    ["Referrer-Policy", "no-referrer"],
+    ["Set-Cookie", "demo_theme=dark; Path=/; SameSite=Lax"]
+  ]
+}

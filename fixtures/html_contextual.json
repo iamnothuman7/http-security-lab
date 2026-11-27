@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "url": "https://example.test/account",
+  "status": 200,
+  "request_method": "GET",
+  "captured_at": "2026-11-27T12:00:00Z",
+  "context": {
+    "deployment": "public",
+    "framing": "deny",
+    "cookie_roles": {"demo_session": "session", "demo_csrf": "javascript"}
+  },
+  "headers": [
+    ["Content-Type", "text/html; charset=utf-8"],
+    ["Content-Security-Policy", "default-src 'self'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"],
+    ["X-Content-Type-Options", "nosniff"],
+    ["Referrer-Policy", "strict-origin-when-cross-origin"],
+    ["Strict-Transport-Security", "max-age=31536000"],
+    ["Set-Cookie", "demo_session=synthetic-example; Path=/; Secure; HttpOnly; SameSite=Lax"],
+    ["Set-Cookie", "demo_csrf=synthetic-example; Path=/; Secure; SameSite=Lax"]
+  ]
+}
