@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "url": "https://api.example.test/resource",
+  "status": 200,
+  "context": {"deployment": "public", "framing": "unspecified"},
+  "headers": [
+    ["Content-Type", "application/problem+json; charset=utf-8"],
+    ["X-Content-Type-Options", "nosniff"],
+    ["Strict-Transport-Security", "max-age=86400"]
+  ]
+}
